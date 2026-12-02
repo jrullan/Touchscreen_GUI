@@ -132,7 +132,7 @@ The Numkey widget is a special button. It creates a numerical entry pad to enter
 
 
 ### Output Widgets
-The library provides three output widgets: Display, Dial and Gauge. 
+The library provides four output widgets: Display, Dial, Gauge and Bar. 
 
 **Display** 
 
@@ -145,6 +145,20 @@ The Dial widget is used to show a value in relation with a scale. It also provid
 **Gauge**
 
 The Gauge is similar to the dial but draws a vertical bar instead. It also has configurable limits and a scale. The bar color changes depending on the relation of the current value with regards to the Low and Hi limits.
+
+**Bar**
+
+The Bar is a lightweight Gauge: only a border and a fill, without scale numbers or marks, and it can be vertical (fills from the bottom) or horizontal (fills from the left). Use it for small bars, for many bars on one screen, or wherever the Gauge's scale gets in the way. Its `x,y` is the top-left corner and its size is the whole bar, border included. It keeps the Gauge's calls, so one can replace the other:
+
+```cpp
+Bar level(12, 60, 0, 100);            // width, height, min, max (vertical)
+Bar load(100, 10, 0, 100, true);      // horizontal
+load.setHiLimit(90, RED);             // optional: fill turns red at 90 or more
+canvas.add(&load, 10, 200);
+load.setCV(55);                       // repaints only the part that changed
+```
+
+After changing colors, size, range or limits call `forceUpdate()`. A Bar uses no heap memory.
 
 # Canvas, screens and widgets
 

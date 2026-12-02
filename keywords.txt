@@ -9,6 +9,7 @@ Buttongrid	KEYWORD1
 Dial	KEYWORD1
 Display	KEYWORD1
 Gauge	KEYWORD1
+Bar	KEYWORD1
 IconButton	KEYWORD1
 Indicator KEYWORD1
 Slider	KEYWORD1
